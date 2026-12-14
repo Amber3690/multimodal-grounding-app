@@ -10,7 +10,7 @@ interface GroundingCanvasProps {
 }
 
 export function GroundingCanvas({ imageUrl, boxes, showBoxes }: GroundingCanvasProps) {
-  const containerRef = useRef<HTMLDivElement null |>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const [size, setSize] = useState<{ width: number; height: number }>({ width: 640, height: 420 });
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 

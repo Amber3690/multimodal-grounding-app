@@ -20,8 +20,8 @@ export function MediaUploader({
   onSubmit,
   isStreaming,
 }: MediaUploaderProps) {
-  const fileInputRef = useRef<HTMLInputElement null |>(null);
-  const recorderRef = useRef<MediaRecorder null |>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<BlobPart[]>([]);
   const [recording, setRecording] = useState(false);
   const [seconds, setSeconds] = useState(0);
@@ -75,7 +75,7 @@ export function MediaUploader({
         onClick={() => fileInputRef.current?.click()}
         className="flex cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-slate-700 p-5 text-center hover:border-emerald-400"
       >
-        <Upload className="h-6 w-6 text-emerald-400 mb-2"/>
+        <Upload className="h-6 w-6 text-emerald-400 mb-2" />
         <p className="text-sm text-slate-200">Drop or click to upload PNG / JPEG image</p>
         <input
           ref={fileInputRef}
@@ -100,7 +100,7 @@ export function MediaUploader({
           onClick={toggleRecording}
           className="flex items-center gap-2 rounded-md border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-slate-100 hover:bg-slate-700"
         >
-          {recording ? <Square className="h-4 w-4 text-rose-400"/> : <Mic className="h-4 w-4 text-emerald-400"/>}
+          {recording ? <Square className="h-4 w-4 text-rose-400" /> : <Mic className="h-4 w-4 text-emerald-400" />}
           <span>{recording ? `Stop (${seconds}s)` : "Record Voice Query"}</span>
         </button>
 
